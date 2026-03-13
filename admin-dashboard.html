@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – RoadWay</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🚐</div><span class="logo-text">Road<span>Way</span></span></a>
+    </div>
+    <div style="padding:0 16px 16px;border-bottom:1px solid var(--card-border);margin-bottom:12px;">
+      <div style="background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.2);border-radius:8px;padding:6px 12px;font-size:0.75rem;font-weight:700;color:var(--accent2);text-align:center;">🛡️ ADMIN PANEL</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-item active" href="admin-dashboard.html"><div class="icon">📊</div>Overview</a>
+      <a class="sidebar-item" href="#" onclick="showTable('users')"><div class="icon">👥</div>Manage Users</a>
+      <a class="sidebar-item" href="#" onclick="showTable('drivers')"><div class="icon">🧑‍✈️</div>Manage Drivers</a>
+      <a class="sidebar-item" href="#" onclick="showTable('vehicles')"><div class="icon">🚐</div>Manage Vehicles</a>
+      <a class="sidebar-item" href="#" onclick="showTable('bookings')"><div class="icon">📋</div>All Bookings</a>
+      <a class="sidebar-item" href="#"><div class="icon">💰</div>Revenue</a>
+      <a class="sidebar-item" href="#"><div class="icon">📢</div>Notifications</a>
+      <a class="sidebar-item" href="#"><div class="icon">⚙️</div>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a class="sidebar-item" href="admin-login.html" style="color:var(--accent2);"><div class="icon">🚪</div>Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <h1>Admin Dashboard 🛡️</h1>
+      <div class="topbar-actions">
+        <div class="notification-btn"><div class="notif-dot"></div>🔔</div>
+        <div class="user-menu">
+          <div class="user-avatar" style="background:linear-gradient(135deg,#FF6B6B,#E04545);">AD</div>
+          <span class="user-menu-name">Super Admin</span>
+          <span>▾</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-body">
+      <!-- Stats -->
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);">
+        <div class="stat-card purple">
+          <div class="stat-icon purple">👥</div>
+          <div class="stat-value">12,480</div>
+          <div class="stat-label">Total Users</div>
+          <div class="stat-change up">↑ 234 this week</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon green">🧑‍✈️</div>
+          <div class="stat-value">542</div>
+          <div class="stat-label">Active Drivers</div>
+          <div class="stat-change up">↑ 18 this week</div>
+        </div>
+        <div class="stat-card cyan">
+          <div class="stat-icon cyan">🚐</div>
+          <div class="stat-value">318</div>
+          <div class="stat-label">Total Vehicles</div>
+          <div class="stat-change up">↑ 12 this month</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon orange">📋</div>
+          <div class="stat-value">8,942</div>
+          <div class="stat-label">Total Bookings</div>
+          <div class="stat-change up">↑ 142 today</div>
+        </div>
+      </div>
+
+      <!-- Revenue Row -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:28px;">
+        <div style="background:linear-gradient(135deg,rgba(0,229,160,0.15),rgba(0,229,160,0.05));border:1px solid rgba(0,229,160,0.2);border-radius:18px;padding:22px;text-align:center;">
+          <div style="font-size:1.5rem;margin-bottom:8px;">💰</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--success);">₹4.2L</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">Today's Revenue</div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(108,59,255,0.15),rgba(108,59,255,0.05));border:1px solid rgba(108,59,255,0.2);border-radius:18px;padding:22px;text-align:center;">
+          <div style="font-size:1.5rem;margin-bottom:8px;">📈</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--primary-light);">₹28.4L</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">Monthly Revenue</div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(0,212,255,0.04));border:1px solid rgba(0,212,255,0.2);border-radius:18px;padding:22px;text-align:center;">
+          <div style="font-size:1.5rem;margin-bottom:8px;">🏆</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--accent);">₹3.2Cr</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);">Annual Revenue</div>
+        </div>
+      </div>
+
+      <!-- Users Table -->
+      <div class="table-card" id="usersTable">
+        <div class="table-header">
+          <h3>👥 Users Management</h3>
+          <div class="table-actions">
+            <div class="search-wrapper">
+              <span class="search-icon">🔍</span>
+              <input type="text" class="search-input" placeholder="Search users..." />
+            </div>
+            <button class="btn-primary" style="padding:8px 18px;font-size:0.82rem;" onclick="showToast('Add user modal coming soon','info')"><span>+ Add User</span></button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>User</th><th>Email</th><th>Phone</th><th>Trips</th><th>Joined</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;">RK</div><span style="color:var(--text);font-weight:500;">Rahul Khanna</span></div></td>
+                <td>rahul@example.com</td><td>+91 98765 43210</td><td>24</td><td>Jan 2025</td>
+                <td><span class="badge active">Active</span></td>
+                <td><button class="action-btn view" title="View">👁</button> <button class="action-btn edit" title="Edit">✏️</button> <button class="action-btn delete" title="Delete" onclick="showToast('User blocked','error')">🚫</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;background:linear-gradient(135deg,var(--success),#00B87A);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;">PS</div><span style="color:var(--text);font-weight:500;">Priya Sharma</span></div></td>
+                <td>priya@example.com</td><td>+91 87654 32109</td><td>12</td><td>Feb 2025</td>
+                <td><span class="badge active">Active</span></td>
+                <td><button class="action-btn view">👁</button> <button class="action-btn edit">✏️</button> <button class="action-btn delete" onclick="showToast('User blocked','error')">🚫</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;background:linear-gradient(135deg,var(--warning),#E09000);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;">AJ</div><span style="color:var(--text);font-weight:500;">Arjun Joshi</span></div></td>
+                <td>arjun@example.com</td><td>+91 76543 21098</td><td>6</td><td>Mar 2025</td>
+                <td><span class="badge pending">Inactive</span></td>
+                <td><button class="action-btn view">👁</button> <button class="action-btn edit">✏️</button> <button class="action-btn delete" onclick="showToast('User blocked','error')">🚫</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Drivers Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3>🧑‍✈️ Drivers Management</h3>
+          <div class="table-actions">
+            <div class="search-wrapper">
+              <span class="search-icon">🔍</span>
+              <input type="text" class="search-input" placeholder="Search drivers..." />
+            </div>
+            <button class="btn-primary" style="padding:8px 18px;font-size:0.82rem;" onclick="showToast('Add driver modal coming soon','info')"><span>+ Add Driver</span></button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr><th>Driver</th><th>Vehicle</th><th>Rating</th><th>Trips</th><th>Earnings</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;background:linear-gradient(135deg,var(--success),#00B87A);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;">RK</div><span style="color:var(--text);font-weight:500;">Rajesh Kumar</span></div></td>
+                <td>Tempo Traveller · KA05AB1234</td><td>⭐ 4.9</td><td>1,240</td><td>₹48,200/mo</td>
+                <td><span class="badge active">Online</span></td>
+                <td><button class="action-btn view">👁</button> <button class="action-btn edit">✏️</button> <button class="action-btn delete" onclick="showToast('Driver suspended','error')">🚫</button></td>
+              </tr>
+              <tr>
+                <td><div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;">SM</div><span style="color:var(--text);font-weight:500;">Suresh M.</span></div></td>
+                <td>TT Van · MH12CD5678</td><td>⭐ 4.7</td><td>892</td><td>₹36,400/mo</td>
+                <td><span class="badge ongoing">On Trip</span></td>
+                <td><button class="action-btn view">👁</button> <button class="action-btn edit">✏️</button> <button class="action-btn delete" onclick="showToast('Driver suspended','error')">🚫</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bookings Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3>📋 Recent Bookings</h3>
+          <div class="table-actions">
+            <div class="search-wrapper">
+              <span class="search-icon">🔍</span>
+              <input type="text" class="search-input" placeholder="Search bookings..." />
+            </div>
+            <button class="btn-outline" style="padding:8px 18px;font-size:0.82rem;" onclick="showToast('Exporting CSV...','info')">📥 Export</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr><th>Booking ID</th><th>User</th><th>Route</th><th>Vehicle</th><th>Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--primary-light);font-weight:600;">#RW-8472</td>
+                <td>Rahul K.</td>
+                <td>Whitefield → E.City</td>
+                <td>🚐 TT Van</td>
+                <td style="color:var(--success);font-weight:600;">₹450</td>
+                <td>Today</td>
+                <td><span class="badge ongoing">Ongoing</span></td>
+                <td><button class="action-btn view">👁</button> <button class="action-btn delete" onclick="showToast('Booking cancelled','error')">🚫</button></td>
+              </tr>
+              <tr>
+                <td style="color:var(--primary-light);font-weight:600;">#RW-8395</td>
+                <td>Priya S.</td>
+                <td>Koramangala → Mysore</td>
+                <td>🚌 Tempo</td>
+                <td style="color:var(--success);font-weight:600;">₹3,200</td>
+                <td>20 Dec</td>
+                <td><span class="badge completed">Completed</span></td>
+                <td><button class="action-btn view">👁</button> <button class="action-btn delete" onclick="showToast('Action taken','error')">🚫</button></td>
+              </tr>
+              <tr>
+                <td style="color:var(--primary-light);font-weight:600;">#RW-8301</td>
+                <td>Arjun J.</td>
+                <td>HSR → Airport</td>
+                <td>🚗 Car</td>
+                <td style="color:var(--success);font-weight:600;">₹560</td>
+                <td>15 Dec</td>
+                <td><span class="badge completed">Completed</span></td>
+                <td><button class="action-btn view">👁</button> <button class="action-btn delete" onclick="showToast('Action taken','error')">🚫</button></td>
+              </tr>
+              <tr>
+                <td style="color:var(--primary-light);font-weight:600;">#RW-8264</td>
+                <td>Vijay R.</td>
+                <td>MG Road → Goa</td>
+                <td>🚍 Mini Bus</td>
+                <td style="color:var(--accent2);font-weight:600;">₹12,000</td>
+                <td>12 Dec</td>
+                <td><span class="badge cancelled">Cancelled</span></td>
+                <td><button class="action-btn view">👁</button> <button class="action-btn delete" onclick="showToast('Action taken','error')">🚫</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+function showTable(name) {
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  event.target.closest('.sidebar-item').classList.add('active');
+  showToast(`Viewing ${name} table`, 'info');
+}
+</script>
+</body>
+</html>

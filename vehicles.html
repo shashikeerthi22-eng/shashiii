@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Vehicles – RoadWay</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar scrolled">
+  <a href="index.html" class="nav-logo"><div class="logo-icon">🚐</div><span class="logo-text">Road<span>Way</span></span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="vehicles.html" style="color:var(--text);">Vehicles</a></li>
+    <li><a href="index.html#how-it-works">How it Works</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="user-dashboard.html" class="btn-outline" style="font-size:0.82rem;padding:10px 20px;">Dashboard</a>
+    <a href="booking.html" class="btn-primary" style="font-size:0.82rem;padding:10px 20px;"><span>Book Now</span></a>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <span class="section-tag">Our Fleet</span>
+  <h1>Explore <span class="gradient-text">Vehicles</span></h1>
+  <p>Find the perfect vehicle for your group — filtered by type, capacity, and budget</p>
+</div>
+
+<section style="padding:60px 60px;">
+  <!-- Filters -->
+  <div class="filters-bar" data-aos="fade-up">
+    <span style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">Filter by:</span>
+    <button class="filter-btn active" data-filter="all">🚘 All Vehicles</button>
+    <button class="filter-btn" data-filter="car">🚗 Cars</button>
+    <button class="filter-btn" data-filter="tt">🚐 TT Vans</button>
+    <button class="filter-btn" data-filter="tempo">🚌 Tempo Traveller</button>
+    <button class="filter-btn" data-filter="minibus">🚍 Mini Bus</button>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+      <select style="background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:8px 14px;color:var(--text);font-size:0.85rem;outline:none;">
+        <option>Sort: Recommended</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Top Rated</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div class="vehicles-grid">
+    <!-- Cars -->
+    <div class="vehicle-card" data-type="car" data-aos="fade-up" data-aos-delay="0">
+      <div class="vehicle-card-img">🚗<span class="vehicle-card-badge">Popular</span></div>
+      <div class="vehicle-card-body">
+        <div class="vehicle-card-name">Swift Dzire</div>
+        <div class="vehicle-card-meta"><span>👥 4 Seats</span><span>⭐ 4.9</span><span>❄️ AC</span></div>
+        <div class="vehicle-card-price">
+          <div class="price-tag"><span class="amount">₹12</span><span class="per">/km</span></div>
+          <div style="display:flex;gap:8px;">
+            <a href="vehicle-details.html" class="btn-outline" style="padding:8px 14px;font-size:0.78rem;">Details</a>
+            <a href="booking.html" class="btn-primary" style="padding:8px 14px;font-size:0.78rem;"><span>Book</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="vehicle-card" data-type="car" data-aos="fade-up" data-aos-delay="60">
+      <div class="vehicle-card-img">🚙</div>
+      <div class="vehicle-card-body">
+        <div class="vehicle-card-name">Toyota Innova</div>
+        <div class="vehicle-card-meta"><span>👥 7 Seats</span><span>⭐ 4.8</span><span>❄️ AC</span></div>
+        <div class="vehicle-card-price">
+          <div class="price-tag"><span class="amount">₹16</span><span class="per">/km</span></div>
+          <div style="display:flex;gap:8px;">
+            <a href="vehicle-details.html" class="btn-outline" style="padding:8px 14px;font-size:0.78rem;">Details</a>
+            <a href="booking.html" class="btn-primary" style="padding:8px 14px;font-size:0.78rem;"><span>Book</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TT Vans -->
+    <div class="vehicle-card" data-type="tt" data-aos="fade-up" data-aos-delay="120">
+      <div class="vehicle-card-img">🚐<span class="vehicle-card-badge">Best Value</span></div>
+      <div class="vehicle-card-body">
+        <div class="vehicle-card-name">Force Traveller 9</div>
+        <div class="vehicle-card-meta"><span>👥 9 Seats</span><span>⭐ 4.7</span><span>❄️ AC</span></div>
+        <div class="vehicle-card-price">
+          <div class="price-tag"><span class="amount">₹18</span><span class="per">/km</span></div>
+          <div style="display:flex;gap:8px;">
+            <a href="vehicle-details.html" class="btn-outline" style="padding:8px 14px;font-size:0.78rem;">Details</a>
+            <a href="booking.html" class="btn-primary" style="padding:8px 14px;font-size:0.78rem;"><span>Book</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="vehicle-card" data-type="tt" data-aos="fade-up" data-aos-delay="180">
+      <div class="vehicle-card-img">🚐</div>
+      <div class="vehicle-card-body">
+        <div class="vehicle-card-name">Mahindra Bolero</div>
+        <div class="vehicle-card-meta"><span>👥 10 Seats</span><span>⭐ 4.6</span><span>🌬️ Non-AC</span></div>
+        <div class="vehicle-card-price">
+          <div class="price-tag"><span class="amount">₹14</span><span class="per">/km</span></div>
+          <div style="display:flex;gap:8px;">
+            <a href="vehicle-details.html" class="btn-outline" style="padding:8px 14px;font-size:0.78rem;">Details</a>
+            <a href="booking.html" class="btn-primary" style="padding:8px 14px;font-size:0.78rem;"><span>Book</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tempo Traveller -->
+    <div class="vehicle-card" data-type="tempo" data-aos="fade-up" data-aos-delay="240">
+      <div class="vehicle-card-img">🚌<span class="vehicle-card-badge">Group</span></div>
+      <div class="vehicle-card-body">
+        <div class="vehicle-card-name">Tempo Traveller 12</div>
+        <div class="vehicle-card-meta"><span>👥 12 Seats</span><span>⭐ 4.9</span><span>❄️ AC</span></div>
+        <div class="vehicle-card-price">
+          <div class="price-tag"><span class="amount">₹22</span><span class="per">/km</span></div>
+          <div style="display:flex;gap:8px;">
+            <a href="vehicle-details.html" class="btn-outline" style="padding:8px 14px;font-size:0.78rem;">Details</a>
+            <a href="booking.html" class="btn-primary" style="padding:8px 14px;font-size:0.78rem;"><span>Book</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="vehicle-card" data-type="tempo" data-aos="fade-up" data-aos-delay="300">
+      <div class="vehicle-card-img">🚌</div>
+      <div class="vehicle-card-body">
+        <div class="vehicle-card-name">Tempo Traveller 16</div>
+        <div class="vehicle-card-meta"><span>👥 16 Seats</span><span>⭐ 4.7</span><span>❄️ AC</span></div>
+        <div class="vehicle-card-price">
+          <div class="price-tag"><span class="amount">₹26</span><span class="per">/km</span></div>
+          <div style="display:flex;gap:8px;">
+            <a href="vehicle-details.html" class="btn-outline" style="padding:8px 14px;font-size:0.78rem;">Details</a>
+            <a href="booking.html" class="btn-primary" style="padding:8px 14px;font-size:0.78rem;"><span>Book</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini Bus -->
+    <div class="vehicle-card" data-type="minibus" data-aos="fade-up" data-aos-delay="360">
+      <div class="vehicle-card-img">🚍</div>
+      <div class="vehicle-card-body">
+        <div class="vehicle-card-name">Mini Bus 20 Seater</div>
+        <div class="vehicle-card-meta"><span>👥 20 Seats</span><span>⭐ 4.6</span><span>❄️ AC</span></div>
+        <div class="vehicle-card-price">
+          <div class="price-tag"><span class="amount">₹28</span><span class="per">/km</span></div>
+          <div style="display:flex;gap:8px;">
+            <a href="vehicle-details.html" class="btn-outline" style="padding:8px 14px;font-size:0.78rem;">Details</a>
+            <a href="booking.html" class="btn-primary" style="padding:8px 14px;font-size:0.78rem;"><span>Book</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="vehicle-card" data-type="minibus" data-aos="fade-up" data-aos-delay="420">
+      <div class="vehicle-card-img">🚍<span class="vehicle-card-badge">Event</span></div>
+      <div class="vehicle-card-body">
+        <div class="vehicle-card-name">Mini Bus 26 Seater</div>
+        <div class="vehicle-card-meta"><span>👥 26 Seats</span><span>⭐ 4.5</span><span>❄️ AC</span></div>
+        <div class="vehicle-card-price">
+          <div class="price-tag"><span class="amount">₹35</span><span class="per">/km</span></div>
+          <div style="display:flex;gap:8px;">
+            <a href="vehicle-details.html" class="btn-outline" style="padding:8px 14px;font-size:0.78rem;">Details</a>
+            <a href="booking.html" class="btn-primary" style="padding:8px 14px;font-size:0.78rem;"><span>Book</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

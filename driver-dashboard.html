@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driver Dashboard – RoadWay</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🚐</div><span class="logo-text">Road<span>Way</span></span></a>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-item active" href="driver-dashboard.html"><div class="icon">🏠</div>Overview</a>
+      <a class="sidebar-item" href="#"><div class="icon">📋</div>Ride Requests</a>
+      <a class="sidebar-item" href="#"><div class="icon">🕐</div>My Trips</a>
+      <a class="sidebar-item" href="#"><div class="icon">💰</div>Earnings</a>
+      <a class="sidebar-item" href="#"><div class="icon">🚐</div>My Vehicle</a>
+      <a class="sidebar-item" href="#"><div class="icon">👤</div>Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a class="sidebar-item" href="driver-login.html" style="color:var(--accent2);"><div class="icon">🚪</div>Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="topbar">
+      <h1>Driver Dashboard 🧑‍✈️</h1>
+      <div class="topbar-actions">
+        <!-- Online toggle -->
+        <div style="display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--card-border);border-radius:50px;padding:8px 16px;">
+          <span style="font-size:0.82rem;color:var(--text-muted);">Status:</span>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="onlineToggle" checked style="width:0;height:0;opacity:0;" onchange="toggleStatus(this)" />
+            <div id="statusIndicator" style="width:40px;height:22px;background:var(--success);border-radius:20px;position:relative;transition:background 0.3s;">
+              <div style="width:18px;height:18px;background:white;border-radius:50%;position:absolute;top:2px;left:20px;transition:left 0.3s;"></div>
+            </div>
+            <span id="statusLabel" style="font-size:0.82rem;font-weight:600;color:var(--success);">Online</span>
+          </label>
+        </div>
+        <div class="notification-btn"><div class="notif-dot"></div>🔔</div>
+        <div class="user-menu">
+          <div class="user-avatar" style="background:linear-gradient(135deg,var(--success),#00B87A);">RK</div>
+          <span class="user-menu-name">Rajesh K.</span>
+          <span>▾</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-body">
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card green">
+          <div class="stat-icon green">💰</div>
+          <div class="stat-value">₹2,840</div>
+          <div class="stat-label">Today's Earnings</div>
+          <div class="stat-change up">↑ ₹420 from yesterday</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon purple">🚗</div>
+          <div class="stat-value">8</div>
+          <div class="stat-label">Trips Today</div>
+          <div class="stat-change up">↑ 2 from yesterday</div>
+        </div>
+        <div class="stat-card cyan">
+          <div class="stat-icon cyan">⭐</div>
+          <div class="stat-value">4.9</div>
+          <div class="stat-label">Driver Rating</div>
+          <div class="stat-change up">Top rated driver</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon orange">📅</div>
+          <div class="stat-value">₹48,200</div>
+          <div class="stat-label">Monthly Earnings</div>
+          <div class="stat-change up">↑ 12% from last month</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:24px;">
+        <!-- Ride Requests -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <h3 style="font-size:1.05rem;font-weight:700;">🔔 New Ride Requests</h3>
+            <span class="badge pending">3 Pending</span>
+          </div>
+
+          <div class="ride-request">
+            <div class="ride-request-header">
+              <div class="ride-route">Whitefield → Electronic City</div>
+              <div class="ride-price">₹450</div>
+            </div>
+            <div class="ride-meta">
+              <span>🚐 TT Van (9 seater)</span>
+              <span>👥 8 passengers</span>
+              <span>📏 12 km</span>
+            </div>
+            <div class="ride-meta">
+              <span>📅 Today, 9:00 AM</span>
+              <span>⏱️ ~25 min trip</span>
+            </div>
+            <div class="ride-actions">
+              <button class="accept-btn">✅ Accept</button>
+              <button class="reject-btn">✕ Reject</button>
+            </div>
+          </div>
+
+          <div class="ride-request">
+            <div class="ride-request-header">
+              <div class="ride-route">Koramangala → Airport</div>
+              <div class="ride-price">₹1,200</div>
+            </div>
+            <div class="ride-meta">
+              <span>🚌 Tempo Traveller</span>
+              <span>👥 11 passengers</span>
+              <span>📏 28 km</span>
+            </div>
+            <div class="ride-meta">
+              <span>📅 Today, 11:00 AM</span>
+              <span>⏱️ ~45 min trip</span>
+            </div>
+            <div class="ride-actions">
+              <button class="accept-btn">✅ Accept</button>
+              <button class="reject-btn">✕ Reject</button>
+            </div>
+          </div>
+
+          <div class="ride-request">
+            <div class="ride-request-header">
+              <div class="ride-route">MG Road → Mysore</div>
+              <div class="ride-price">₹3,500</div>
+            </div>
+            <div class="ride-meta">
+              <span>🚌 Tempo Traveller</span>
+              <span>👥 12 passengers</span>
+              <span>📏 145 km</span>
+            </div>
+            <div class="ride-meta">
+              <span>📅 Tomorrow, 6:00 AM</span>
+              <span>⏱️ ~3 hr trip</span>
+            </div>
+            <div class="ride-actions">
+              <button class="accept-btn">✅ Accept</button>
+              <button class="reject-btn">✕ Reject</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div>
+          <!-- Vehicle Info -->
+          <div style="background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:22px;margin-bottom:20px;">
+            <h4 style="font-size:0.85rem;font-weight:700;margin-bottom:16px;">🚐 My Vehicle</h4>
+            <div style="text-align:center;font-size:4rem;margin-bottom:12px;">🚌</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                <span style="color:var(--text-muted);">Vehicle</span><span style="font-weight:600;">Tempo Traveller 12</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                <span style="color:var(--text-muted);">Number</span><span style="font-weight:600;">KA 05 AB 1234</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                <span style="color:var(--text-muted);">Capacity</span><span style="font-weight:600;">12 Seats</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                <span style="color:var(--text-muted);">Status</span><span class="badge active">Active</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                <span style="color:var(--text-muted);">Insurance</span><span style="font-weight:600;color:var(--success);">Valid till Mar 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Earnings Chart -->
+          <div style="background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:22px;">
+            <h4 style="font-size:0.85rem;font-weight:700;margin-bottom:16px;">📊 Weekly Earnings</h4>
+            <div class="chart-bar-wrap">
+              <div class="chart-bar" style="height:60%;" title="Mon: ₹2,400"></div>
+              <div class="chart-bar" style="height:80%;" title="Tue: ₹3,200"></div>
+              <div class="chart-bar" style="height:50%;" title="Wed: ₹2,000"></div>
+              <div class="chart-bar" style="height:90%;" title="Thu: ₹3,600"></div>
+              <div class="chart-bar" style="height:70%;" title="Fri: ₹2,800"></div>
+              <div class="chart-bar" style="height:100%;" title="Sat: ₹4,000"></div>
+              <div class="chart-bar" style="height:75%;opacity:0.4;" title="Sun (today): ₹3,000"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-top:8px;">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div style="text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--card-border);">
+              <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--success);">₹21,000</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">This week's total</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+function toggleStatus(toggle) {
+  const indicator = document.getElementById('statusIndicator');
+  const label = document.getElementById('statusLabel');
+  const dot = indicator.querySelector('div');
+  if (toggle.checked) {
+    indicator.style.background = 'var(--success)';
+    label.style.color = 'var(--success)';
+    label.textContent = 'Online';
+    dot.style.left = '20px';
+    showToast('You are now Online. Ready to receive rides!', 'success');
+  } else {
+    indicator.style.background = 'rgba(255,255,255,0.2)';
+    label.style.color = 'var(--text-muted)';
+    label.textContent = 'Offline';
+    dot.style.left = '2px';
+    showToast('You are now Offline.', 'info');
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Trip – RoadWay</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar scrolled">
+  <a href="index.html" class="nav-logo"><div class="logo-icon">🚐</div><span class="logo-text">Road<span>Way</span></span></a>
+  <ul class="nav-links"><li><a href="user-dashboard.html">Dashboard</a></li></ul>
+  <div class="nav-actions">
+    <a href="user-dashboard.html" class="btn-outline" style="font-size:0.82rem;padding:10px 20px;">← Dashboard</a>
+  </div>
+</nav>
+
+<div style="padding-top:70px;" class="tracking-layout">
+  <!-- Map Area -->
+  <div class="map-area">
+    <div class="map-placeholder">
+      <div style="font-size:6rem;">🗺️</div>
+      <p>Live Map Tracking</p>
+      <p style="font-size:0.8rem;margin-top:4px;opacity:0.5;">GPS location updating every 5 seconds</p>
+    </div>
+    <div class="map-pin pickup">📍</div>
+    <div class="map-pin drop">🏁</div>
+    <!-- Animated route path -->
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:2rem;animation:floatEl 2s ease-in-out infinite;">🚐</div>
+    <!-- Grid overlay -->
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(108,59,255,0.04) 1px, transparent 1px),linear-gradient(90deg,rgba(108,59,255,0.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;"></div>
+  </div>
+
+  <!-- Tracking Panel -->
+  <div class="tracking-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <h2 style="font-size:1.2rem;font-weight:700;">Trip Tracking</h2>
+      <span class="badge ongoing">● Live</span>
+    </div>
+
+    <!-- Driver Info -->
+    <div class="driver-info-card">
+      <div class="driver-avatar">RK</div>
+      <div style="flex:1;">
+        <div class="driver-name">Rajesh Kumar</div>
+        <div class="driver-vehicle">🚐 TT Van · KA 05 AB 1234</div>
+        <div class="driver-rating">★★★★★ 4.9</div>
+      </div>
+      <div>
+        <a href="tel:+919876543210" style="width:40px;height:40px;background:rgba(0,229,160,0.12);border:1px solid rgba(0,229,160,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;text-decoration:none;">📞</a>
+      </div>
+    </div>
+
+    <!-- Route Info -->
+    <div style="background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:18px;margin-bottom:20px;">
+      <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:4px;">
+          <span style="font-size:0.9rem;">📍</span>
+          <div style="width:2px;height:30px;background:var(--primary);border-radius:2px;"></div>
+          <span style="font-size:0.9rem;">🏁</span>
+        </div>
+        <div style="flex:1;">
+          <div style="font-weight:600;font-size:0.9rem;margin-bottom:14px;">Whitefield, Bangalore</div>
+          <div style="font-weight:600;font-size:0.9rem;">Electronic City, Bangalore</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;padding-top:14px;border-top:1px solid var(--card-border);">
+        <div style="text-align:center;flex:1;">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;">12 min</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">ETA</div>
+        </div>
+        <div style="text-align:center;flex:1;">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;">8.4 km</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">Remaining</div>
+        </div>
+        <div style="text-align:center;flex:1;">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;">42 km/h</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);">Speed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Steps -->
+    <div>
+      <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:16px;">Trip Progress</div>
+      <div class="progress-steps">
+        <div class="progress-step done">
+          <div class="step-circle">✓</div>
+          <div class="step-content">
+            <div class="step-title">Booking Confirmed</div>
+            <div class="step-time">9:00 AM · Completed</div>
+          </div>
+        </div>
+        <div class="progress-step done">
+          <div class="step-circle">✓</div>
+          <div class="step-content">
+            <div class="step-title">Driver Assigned</div>
+            <div class="step-time">9:02 AM · Rajesh Kumar assigned</div>
+          </div>
+        </div>
+        <div class="progress-step active">
+          <div class="step-circle">🚐</div>
+          <div class="step-content">
+            <div class="step-title">Driver En Route</div>
+            <div class="step-time">Now · Arriving in ~12 min</div>
+          </div>
+        </div>
+        <div class="progress-step">
+          <div class="step-circle">▶</div>
+          <div class="step-content">
+            <div class="step-title">Trip Started</div>
+            <div class="step-time">Pending</div>
+          </div>
+        </div>
+        <div class="progress-step">
+          <div class="step-circle">🏁</div>
+          <div class="step-content">
+            <div class="step-title">Trip Completed</div>
+            <div class="step-time">Pending</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOS -->
+    <button style="width:100%;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.25);border-radius:14px;padding:14px;color:var(--accent2);font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;transition:all 0.3s;margin-top:8px;" onmouseover="this.style.background='rgba(255,107,107,0.2)'" onmouseout="this.style.background='rgba(255,107,107,0.1)'" onclick="showToast('SOS alert sent to emergency contacts!','error')">
+      🆘 Emergency SOS
+    </button>
+  </div>
+</div>
+
+</body>
+</html>

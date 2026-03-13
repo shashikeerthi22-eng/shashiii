@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login – RoadWay</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-bg" style="background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,107,107,0.12) 0%, transparent 70%),var(--dark);"></div>
+  
+  <div class="auth-card">
+    <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:28px;">
+      <div class="logo-icon">🚐</div>
+      <span class="logo-text">Road<span>Way</span></span>
+    </a>
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.25);border-radius:50px;padding:6px 16px;font-size:0.8rem;font-weight:600;color:var(--accent2);margin-bottom:20px;">
+      🛡️ Admin Portal
+    </div>
+    <h2>Admin Access</h2>
+    <p class="subtitle">Restricted area – authorized personnel only</p>
+
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label>Admin Email</label>
+        <span class="input-icon">📧</span>
+        <input type="email" placeholder="admin@roadway.in" required />
+      </div>
+      <div class="form-group password-field">
+        <label>Admin Password</label>
+        <span class="input-icon">🔒</span>
+        <input type="password" placeholder="Enter admin password" required />
+        <button type="button" class="password-toggle">👁️</button>
+      </div>
+      <div class="form-group">
+        <label>Admin Code</label>
+        <span class="input-icon">🔑</span>
+        <input type="text" placeholder="Enter 6-digit admin code" maxlength="6" required />
+      </div>
+      <button type="submit" style="background:linear-gradient(135deg,#FF6B6B,#E04545);color:white;border:none;padding:16px;width:100%;border-radius:50px;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+        🛡️ Access Dashboard
+      </button>
+    </form>
+    <p class="auth-switch" style="margin-top:20px;"><a href="admin-dashboard.html">Go to Dashboard →</a></p>
+    <p class="auth-switch" style="margin-top:8px;"><a href="login.html">← Back to User Login</a></p>
+  </div>
+</div>
+</body>
+</html>
